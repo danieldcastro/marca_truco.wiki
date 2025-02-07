@@ -10,28 +10,22 @@ O app segue a estrutura **Modular + Bloc + Result**, garantindo uma arquitetura 
 
 📌 **Estrutura de Diretórios:**  
 ```
-/flutter_project
-  ├── apps/
-  │   ├── main_app/                # Aplicativo principal (shell)
-  │   ├── auth_app/                # Módulo de autenticação
-  │   ├── notifications_app/        # Módulo de notificações
-  │   ├── storage_app/              # Módulo de armazenamento
-  │   ├── user_profile_app/         # Módulo de perfil de usuário
-  │   ├── match_app/                # Módulo de partida
-  │
-  ├── packages/
-  │   ├── auth_service/             # Serviço de autenticação (Firebase)
-  │   ├── notifications_service/    # Serviço de notificações (FCM)
-  │   ├── storage_service/          # Serviço de armazenamento (Firestore/Hive)
-  │   ├── user_service/             # Serviço de usuários
-  │   ├── match_service/            # Serviço de partida
-  │
-  ├── shared (Adicionar conforme necessário)/      # Componentes compartilhados
-  │   ├── widgets/                                 # Widgets reutilizáveis
-  │   ├── enums/                                   # Enums compartilhados
-  │   ├── mixins/                                  # Mixins compartilhados
-  │
-  ├── pubspec.yaml                                 # Configuração principal
+
+/lib
+├── main.dart
+├── core                // Configurações globais e serviços essenciais do app
+│   ├── firebase        // Inicialização do Firebase (Auth, Firestore, FCM, etc.)
+│   ├── di             // Injeção de dependências (com get_it ou Modular)
+│   ├── theme          // Configuração do tema (light, dark, etc.)
+│   ├── config         // Definições globais do app (ex: ambientes QA/Prod)
+│   └── localization   // Internacionalização e arquivos de tradução
+└── modules             // Módulos específicos do app
+    ├── auth           // Autenticação (login, cadastro e estado)
+    ├── score          // Lógica e interface da pontuação
+    ├── team           // Gerenciamento de equipes
+    └── notifications  // Serviço e estado das notificações (FCM)
 
 ```
+
+Por se tratar de um esboço, a arquitetura poderá sofrer alterações ao decorrer do projeto.
 
