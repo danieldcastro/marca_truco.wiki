@@ -1,4 +1,4 @@
-# Configuração de Flavors no Flutter
+# Configuração de Flavors
 
 Esta documentação explica como configurar flavors para **QA** e **Produção (Prod)** no aplicativo **marca_truco**, utilizando `dart-define` para gerenciamento de ambientes e configurando ícones distintos para cada flavor.
 
